@@ -1,0 +1,2010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZeroBite AI — Waste Less. Live More.</title>
+<style>
+  :root {
+    --bg-primary: #07131B;
+    --bg-secondary: #0D2029;
+    --bg-card: #102832;
+    --neon-mint: #75F0C0;
+    --electric-cyan: #61D9EE;
+    --lime-green: #C8FA78;
+    --text-white: #ECF8F4;
+    --text-muted: #8EAAA7;
+    --danger: #FF6B6B;
+    --warning: #FFD93D;
+    --success: #75F0C0;
+    --gradient-1: linear-gradient(135deg, #75F0C0 0%, #61D9EE 100%);
+    --gradient-2: linear-gradient(135deg, #61D9EE 0%, #C8FA78 100%);
+    --glow-mint: 0 0 20px rgba(117, 240, 192, 0.3);
+    --glow-cyan: 0 0 20px rgba(97, 217, 238, 0.3);
+    --radius-sm: 8px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --radius-xl: 32px;
+    --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.4);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --font-main: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-main);
+    background: var(--bg-primary);
+    color: var(--text-white);
+    line-height: 1.6;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: var(--bg-primary); }
+  ::-webkit-scrollbar-thumb { background: var(--bg-card); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--neon-mint); }
+
+  /* Animated background */
+  .bg-animation {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .bg-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.15;
+    animation: orbFloat 20s ease-in-out infinite;
+  }
+
+  .bg-orb:nth-child(1) { width: 600px; height: 600px; background: var(--neon-mint); top: -200px; left: -200px; animation-delay: 0s; }
+  .bg-orb:nth-child(2) { width: 500px; height: 500px; background: var(--electric-cyan); bottom: -150px; right: -150px; animation-delay: -7s; }
+  .bg-orb:nth-child(3) { width: 400px; height: 400px; background: var(--lime-green); top: 50%; left: 50%; animation-delay: -14s; }
+
+  @keyframes orbFloat {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(80px, -60px) scale(1.1); }
+    66% { transform: translate(-60px, 80px) scale(0.9); }
+  }
+
+  .bg-grid {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: -1;
+    background-image:
+      linear-gradient(rgba(117, 240, 192, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(117, 240, 192, 0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  /* NAVIGATION */
+  nav {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 16px 24px;
+    transition: var(--transition);
+    background: transparent;
+  }
+
+  nav.scrolled {
+    background: rgba(7, 19, 27, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(117, 240, 192, 0.1);
+  }
+
+  .nav-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    cursor: pointer;
+    text-decoration: none;
+    color: var(--text-white);
+  }
+
+  .nav-logo-icon {
+    width: 36px; height: 36px;
+    background: var(--gradient-1);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    box-shadow: var(--glow-mint);
+  }
+
+  .nav-logo span { background: var(--gradient-1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: var(--radius-sm);
+    transition: var(--transition);
+    cursor: pointer;
+  }
+
+  .nav-links a:hover, .nav-links a.active {
+    color: var(--neon-mint);
+    background: rgba(117, 240, 192, 0.08);
+  }
+
+  .nav-cta { display: flex; gap: 10px; align-items: center; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 24px;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-main);
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    border: none;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .btn-primary { background: var(--gradient-1); color: #07131B; box-shadow: var(--glow-mint); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 30px rgba(117, 240, 192, 0.5); }
+  .btn-secondary { background: transparent; color: var(--text-white); border: 1px solid rgba(117, 240, 192, 0.3); }
+  .btn-secondary:hover { background: rgba(117, 240, 192, 0.08); border-color: var(--neon-mint); }
+  .btn-ghost { background: transparent; color: var(--text-muted); padding: 8px 12px; }
+  .btn-ghost:hover { color: var(--neon-mint); background: rgba(117, 240, 192, 0.08); }
+  .btn-danger { background: rgba(255, 107, 107, 0.15); color: var(--danger); border: 1px solid rgba(255, 107, 107, 0.3); }
+  .btn-danger:hover { background: rgba(255, 107, 107, 0.25); }
+  .btn-sm { padding: 6px 14px; font-size: 0.8rem; }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 8px;
+    background: none;
+    border: none;
+  }
+
+  .hamburger span { width: 24px; height: 2px; background: var(--text-white); border-radius: 2px; transition: var(--transition); }
+
+  main { padding-top: 80px; }
+
+  /* SECTIONS — now all visible, just scroll */
+  .page-section {
+    padding: 60px 0;
+    position: relative;
+    scroll-margin-top: 80px;
+  }
+
+  .container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* HERO */
+  .hero { padding: 40px 0 60px; }
+  .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 16px;
+    background: rgba(117, 240, 192, 0.08);
+    border: 1px solid rgba(117, 240, 192, 0.2);
+    border-radius: 100px;
+    font-size: 0.8rem;
+    color: var(--neon-mint);
+    margin-bottom: 24px;
+    font-weight: 500;
+  }
+
+  .hero-badge .dot { width: 6px; height: 6px; background: var(--neon-mint); border-radius: 50%; animation: pulse 2s infinite; }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.5); }
+  }
+
+  .hero h1 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -2px;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 .gradient-text { background: var(--gradient-1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .hero p { color: var(--text-muted); font-size: 1.1rem; max-width: 500px; margin-bottom: 32px; line-height: 1.7; }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .hero-stats { display: flex; gap: 40px; margin-top: 48px; flex-wrap: wrap; }
+  .hero-stat h3 { font-size: 1.8rem; font-weight: 800; background: var(--gradient-1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .hero-stat p { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0; }
+
+  .hero-visual { position: relative; display: flex; align-items: center; justify-content: center; }
+  .hero-orb-container { position: relative; width: 100%; max-width: 450px; aspect-ratio: 1; }
+
+  .hero-orb-main {
+    position: absolute;
+    inset: 15%;
+    background: radial-gradient(circle at 30% 30%, rgba(117, 240, 192, 0.3), transparent 70%),
+                radial-gradient(circle at 70% 70%, rgba(97, 217, 238, 0.2), transparent 70%);
+    border-radius: 50%;
+    border: 1px solid rgba(117, 240, 192, 0.2);
+    animation: orbRotate 30s linear infinite;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  @keyframes orbRotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+  .hero-orb-center {
+    position: absolute;
+    inset: 30%;
+    background: var(--gradient-1);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 4rem;
+    box-shadow: 0 0 80px rgba(117, 240, 192, 0.4);
+    animation: centerPulse 4s ease-in-out infinite;
+  }
+
+  @keyframes centerPulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 80px rgba(117, 240, 192, 0.4); }
+    50% { transform: scale(1.05); box-shadow: 0 0 120px rgba(117, 240, 192, 0.6); }
+  }
+
+  .orbit-dot { position: absolute; width: 12px; height: 12px; background: var(--neon-mint); border-radius: 50%; box-shadow: 0 0 20px rgba(117, 240, 192, 0.8); }
+  .orbit-dot:nth-child(2) { top: 0; left: 50%; transform: translateX(-50%); animation: orbit1 8s linear infinite; }
+  .orbit-dot:nth-child(3) { bottom: 0; left: 50%; transform: translateX(-50%); background: var(--electric-cyan); animation: orbit2 10s linear infinite; }
+  .orbit-dot:nth-child(4) { top: 50%; left: 0; transform: translateY(-50%); background: var(--lime-green); animation: orbit3 12s linear infinite; }
+  .orbit-dot:nth-child(5) { top: 50%; right: 0; transform: translateY(-50%); animation: orbit4 9s linear infinite; }
+
+  @keyframes orbit1 { from { transform: translateX(-50%) rotate(0deg) translateY(-180px) rotate(0deg); } to { transform: translateX(-50%) rotate(360deg) translateY(-180px) rotate(-360deg); } }
+  @keyframes orbit2 { from { transform: translateX(-50%) rotate(0deg) translateY(180px) rotate(0deg); } to { transform: translateX(-50%) rotate(-360deg) translateY(180px) rotate(360deg); } }
+  @keyframes orbit3 { from { transform: translateY(-50%) rotate(0deg) translateX(-180px) rotate(0deg); } to { transform: translateY(-50%) rotate(360deg) translateX(-180px) rotate(-360deg); } }
+  @keyframes orbit4 { from { transform: translateY(-50%) rotate(0deg) translateX(180px) rotate(0deg); } to { transform: translateY(-50%) rotate(-360deg) translateX(180px) rotate(360deg); } }
+
+  /* SECTION HEADERS */
+  .section-header { text-align: center; margin-bottom: 40px; }
+  .section-header h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 800; letter-spacing: -1px; margin-bottom: 12px; }
+  .section-header p { color: var(--text-muted); max-width: 600px; margin: 0 auto; font-size: 1rem; }
+  .section-header.left { text-align: left; }
+  .section-header.left p { margin: 0; }
+
+  .glow-text { background: var(--gradient-1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+  /* FEATURES */
+  .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+
+  .feature-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(117, 240, 192, 0.08);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: radial-gradient(circle at top right, rgba(117, 240, 192, 0.06), transparent 60%);
+    pointer-events: none;
+  }
+
+  .feature-card:hover { transform: translateY(-4px); border-color: rgba(117, 240, 192, 0.25); box-shadow: var(--shadow-card), var(--glow-mint); }
+
+  .feature-icon {
+    width: 52px; height: 52px;
+    background: rgba(117, 240, 192, 0.1);
+    border-radius: var(--radius-md);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    border: 1px solid rgba(117, 240, 192, 0.15);
+  }
+
+  .feature-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; }
+  .feature-card p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; }
+
+  /* STEPS */
+  .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; counter-reset: step; }
+
+  .step-card {
+    background: var(--bg-secondary);
+    border: 1px solid rgba(117, 240, 192, 0.08);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    position: relative;
+    transition: var(--transition);
+    counter-increment: step;
+  }
+
+  .step-card::before {
+    content: counter(step, decimal-leading-zero);
+    position: absolute;
+    top: 16px; right: 20px;
+    font-size: 2.2rem;
+    font-weight: 800;
+    background: var(--gradient-1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    opacity: 0.4;
+  }
+
+  .step-card:hover { transform: translateY(-4px); border-color: rgba(117, 240, 192, 0.2); }
+  .step-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; margin-top: 12px; }
+  .step-card p { color: var(--text-muted); font-size: 0.9rem; }
+
+  /* PANTRY */
+  .pantry-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-bottom: 20px; }
+
+  .pantry-filters { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 20px; }
+
+  .input-group { position: relative; display: flex; align-items: center; }
+
+  .input-group input, .input-group select {
+    background: var(--bg-secondary);
+    border: 1px solid rgba(117, 240, 192, 0.15);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    color: var(--text-white);
+    font-family: var(--font-main);
+    font-size: 0.85rem;
+    transition: var(--transition);
+    width: 100%;
+    outline: none;
+  }
+
+  .input-group input:focus, .input-group select:focus { border-color: var(--neon-mint); box-shadow: 0 0 0 3px rgba(117, 240, 192, 0.1); }
+  .input-group input::placeholder { color: var(--text-muted); }
+  .input-group select { cursor: pointer; }
+  .input-group select option { background: var(--bg-secondary); }
+
+  .search-input { min-width: 220px; }
+
+  .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 12px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+  .form-group label { font-size: 0.75rem; color: var(--text-muted); font-weight: 500; }
+
+  .pantry-table-wrapper {
+    background: var(--bg-card);
+    border: 1px solid rgba(117, 240, 192, 0.08);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  .pantry-table { width: 100%; border-collapse: collapse; }
+
+  .pantry-table th {
+    text-align: left;
+    padding: 14px 18px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    background: rgba(117, 240, 192, 0.03);
+    border-bottom: 1px solid rgba(117, 240, 192, 0.08);
+  }
+
+  .pantry-table td { padding: 14px 18px; font-size: 0.875rem; border-bottom: 1px solid rgba(117, 240, 192, 0.05); vertical-align: middle; }
+  .pantry-table tr:last-child td { border-bottom: none; }
+  .pantry-table tbody tr { transition: var(--transition); }
+  .pantry-table tbody tr:hover { background: rgba(117, 240, 192, 0.03); }
+
+  .badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 100px; font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px; }
+  .badge-fresh { background: rgba(117, 240, 192, 0.12); color: var(--neon-mint); }
+  .badge-expiring { background: rgba(255, 217, 61, 0.12); color: var(--warning); }
+  .badge-expired { background: rgba(255, 107, 107, 0.12); color: var(--danger); }
+  .badge-today { background: rgba(255, 140, 66, 0.12); color: #FF8C42; }
+
+  .table-actions { display: flex; gap: 6px; }
+
+  .icon-btn {
+    width: 32px; height: 32px;
+    border-radius: var(--radius-sm);
+    background: rgba(117, 240, 192, 0.08);
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem;
+    transition: var(--transition);
+  }
+
+  .icon-btn:hover { background: rgba(117, 240, 192, 0.15); color: var(--neon-mint); }
+  .icon-btn.danger:hover { background: rgba(255, 107, 107, 0.15); color: var(--danger); }
+
+  /* ASSISTANT */
+  .assistant-layout {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 20px;
+    height: 600px;
+  }
+
+  .chat-container {
+    background: var(--bg-card);
+    border: 1px solid rgba(117, 240, 192, 0.08);
+    border-radius: var(--radius-lg);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .chat-header { padding: 16px 20px; border-bottom: 1px solid rgba(117, 240, 192, 0.08); display: flex; align-items: center; gap: 12px; background: rgba(117, 240, 192, 0.02); }
+
+  .chat-avatar { width: 36px; height: 36px; background: var(--gradient-1); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; box-shadow: var(--glow-mint); }
+
+  .chat-header-info h4 { font-size: 0.9rem; font-weight: 700; }
+  .chat-header-info p { font-size: 0.72rem; color: var(--success); display: flex; align-items: center; gap: 4px; }
+  .chat-header-info p::before { content: ''; width: 6px; height: 6px; background: var(--success); border-radius: 50%; }
+
+  .chat-messages { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+
+  .message { display: flex; gap: 10px; max-width: 85%; animation: messageIn 0.3s ease; }
+
+  @keyframes messageIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .message.user { align-self: flex-end; flex-direction: row-reverse; }
+
+  .message-avatar { width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; flex-shrink: 0; }
+  .message.ai .message-avatar { background: rgba(117, 240, 192, 0.15); }
+  .message.user .message-avatar { background: rgba(97, 217, 238, 0.15); }
+
+  .message-bubble { padding: 12px 16px; border-radius: var(--radius-md); font-size: 0.875rem; line-height: 1.6; }
+  .message.ai .message-bubble { background: var(--bg-secondary); border: 1px solid rgba(117, 240, 192, 0.08); border-top-left-radius: 4px; }
+  .message.user .message-bubble { background: rgba(97, 217, 238, 0.1); border: 1px solid rgba(97, 217, 238, 0.15); border-top-right-radius: 4px; }
+  .message-time { font-size: 0.65rem; color: var(--text-muted); margin-top: 4px; }
+
+  .chat-input-area { padding: 16px 20px; border-top: 1px solid rgba(117, 240, 192, 0.08); display: flex; gap: 10px; background: rgba(117, 240, 192, 0.02); }
+
+  .chat-input-area input {
+    flex: 1;
+    background: var(--bg-secondary);
+    border: 1px solid rgba(117, 240, 192, 0.15);
+    border-radius: var(--radius-sm);
+    padding: 12px 16px;
+    color: var(--text-white);
+    font-family: var(--font-main);
+    font-size: 0.875rem;
+    outline: none;
+    transition: var(--transition);
+  }
+
+  .chat-input-area input:focus { border-color: var(--neon-mint); box-shadow: 0 0 0 3px rgba(117, 240, 192, 0.1); }
+
+  .chat-send-btn {
+    width: 44px; height: 44px;
+    background: var(--gradient-1);
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    transition: var(--transition);
+    color: #07131B;
+  }
+
+  .chat-send-btn:hover { transform: scale(1.05); box-shadow: var(--glow-mint); }
+  .chat-send-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  .quick-prompts {
+    background: var(--bg-card);
+    border: 1px solid rgba(117, 240, 192, 0.08);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow-y: auto;
+  }
+
+  .quick-prompts h4 { font-size: 0.85rem; font-weight: 700; margin-bottom: 4px; }
+
+  .quick-prompt {
+    padding: 10px 14px;
+    background: var(--bg-secondary);
+    border: 1px solid rgba(117, 240, 192, 0.08);
+    border-radius: var(--radius-sm);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: var(--transition);
+    text-align: left;
+    font-family: var(--font-main);
+  }
+
+  .quick-prompt:hover { border-color: rgba(117, 240, 192, 0.25); color: var(--text-white); background: rgba(117, 240, 192, 0.05); }
+
+  .typing-indicator { display: flex; gap: 4px; padding: 12px 16px; background: var(--bg-secondary); border-radius: var(--radius-md); border-top-left-radius: 4px; width: fit-content; }
+  .typing-indicator span { width: 6px; height: 6px; background: var(--text-muted); border-radius: 50%; animation: typing 1.4s infinite; }
+  .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+  .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+
+  @keyframes typing {
+    0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+    30% { transform: translateY(-6px); opacity: 1; }
+  }
+
+  /* RECIPES */
+  .recipe-filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; align-items: center; }
+  .recipes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 20px; }
+
+  .recipe-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(117, 240, 192, 0.08);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: var(--transition);
+  }
+
+  .recipe-card:hover { transform: translateY(-4px); border-color: rgba(117, 240, 192, 0.2); box-shadow: var(--shadow-card); }
+  .recipe-image { width: 100%; height: 170px; object-fit: cover; background: var(--bg-secondary); }
+  .recipe-body { padding: 18px; }
+  .recipe-body h3 { font-size: 0.98rem; font-weight: 700; margin-bottom: 8px; }
+  .recipe-meta { display: flex; gap: 16px; font-size: 0.75rem; color: var(--text-muted); margin-bottom: 12px; flex-wrap: wrap; }
+  .recipe-ingredients { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+
+  .ingredient-tag { padding: 3px 10px; background: rgba(117, 240, 192, 0.08); border-radius: 100px; font-size: 0.7rem; color: var(--neon-mint); }
+
+  .recipe-actions { display: flex; gap: 8px; justify-content: space-between; align-items: center; }
+
+  .fav-btn { background: none; border: none; font-size: 1.2rem; cursor: pointer; transition: var(--transition); color: var(--text-muted); }
+  .fav-btn.active { color: #FF6B6B; }
+
+  /* MEAL PLANNER */
+  .meal-planner-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-top: 16px; }
+
+  .meal-slot { background: var(--bg-card); border: 1px solid rgba(117, 240, 192, 0.08); border-radius: var(--radius-md); padding: 18px; transition: var(--transition); }
+  .meal-slot:hover { border-color: rgba(117, 240, 192, 0.2); }
+  .meal-slot h4 { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px; }
+  .meal-slot .meal-recipe { font-size: 0.88rem; font-weight: 600; }
+  .meal-slot .meal-recipe.empty { color: var(--text-muted); font-style: italic; font-weight: 400; }
+
+  /* IMPACT */
+  .impact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 32px; }
+
+  .impact-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(117, 240, 192, 0.08);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    text-align: center;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .impact-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: var(--gradient-1); }
+  .impact-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-card); }
+  .impact-card .impact-value { font-size: 2rem; font-weight: 800; background: var(--gradient-1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .impact-card .impact-label { font-size: 0.8rem; color: var(--text-muted); margin-top: 4px; }
+  .impact-card .impact-note { font-size: 0.7rem; color: var(--text-muted); margin-top: 8px; opacity: 0.7; }
+
+  .achievements-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+
+  .achievement-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(117, 240, 192, 0.08);
+    border-radius: var(--radius-md);
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: var(--transition);
+  }
+
+  .achievement-card.unlocked { border-color: rgba(117, 240, 192, 0.3); background: rgba(117, 240, 192, 0.03); }
+  .achievement-card.locked { opacity: 0.5; }
+  .achievement-icon { font-size: 1.8rem; }
+  .achievement-info h4 { font-size: 0.9rem; font-weight: 700; }
+  .achievement-info p { font-size: 0.75rem; color: var(--text-muted); }
+
+  /* CHARTS */
+  .charts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 20px; margin-bottom: 32px; }
+
+  .chart-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(117, 240, 192, 0.08);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+  }
+
+  .chart-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 20px; display: flex; align-items: center; gap: 8px; }
+  .chart-container { position: relative; width: 100%; height: 260px; }
+  .chart-container canvas { width: 100% !important; height: 100% !important; }
+
+  /* MODAL */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(7, 19, 27, 0.8);
+    backdrop-filter: blur(8px);
+    z-index: 2000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .modal-overlay.active { display: flex; }
+
+  .modal {
+    background: var(--bg-card);
+    border: 1px solid rgba(117, 240, 192, 0.15);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    width: 100%;
+    max-width: 480px;
+    max-height: 90vh;
+    overflow-y: auto;
+    animation: modalIn 0.3s ease;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+  }
+
+  @keyframes modalIn {
+    from { opacity: 0; transform: scale(0.95) translateY(10px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+  .modal-header h3 { font-size: 1.2rem; font-weight: 700; }
+
+  .modal-close {
+    width: 32px; height: 32px;
+    border-radius: var(--radius-sm);
+    background: rgba(255, 255, 255, 0.05);
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 1rem;
+    transition: var(--transition);
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .modal-close:hover { background: rgba(255, 107, 107, 0.15); color: var(--danger); }
+
+  .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; }
+
+  /* TOASTS */
+  .toast-container {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 3000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .toast {
+    background: var(--bg-card);
+    border: 1px solid rgba(117, 240, 192, 0.2);
+    border-radius: var(--radius-sm);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.85rem;
+    animation: toastIn 0.4s ease;
+    box-shadow: var(--shadow-card);
+    max-width: 360px;
+    transition: all 0.3s ease;
+  }
+
+  .toast.success { border-left: 3px solid var(--success); }
+  .toast.error { border-left: 3px solid var(--danger); }
+  .toast.info { border-left: 3px solid var(--electric-cyan); }
+
+  @keyframes toastIn {
+    from { opacity: 0; transform: translateX(100%); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  /* EMPTY STATE */
+  .empty-state { text-align: center; padding: 50px 20px; color: var(--text-muted); }
+  .empty-state .empty-icon { font-size: 3rem; margin-bottom: 16px; opacity: 0.5; }
+  .empty-state h3 { font-size: 1.1rem; color: var(--text-white); margin-bottom: 8px; }
+  .empty-state p { font-size: 0.9rem; max-width: 400px; margin: 0 auto; }
+
+  /* AUTH */
+  .auth-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(117, 240, 192, 0.1);
+    border-radius: var(--radius-xl);
+    padding: 40px;
+    width: 100%;
+    max-width: 440px;
+    box-shadow: var(--shadow-card);
+    margin: 0 auto;
+  }
+
+  .auth-card h2 { font-size: 1.5rem; font-weight: 800; margin-bottom: 8px; text-align: center; }
+  .auth-card > p { color: var(--text-muted); font-size: 0.85rem; text-align: center; margin-bottom: 24px; }
+  .auth-switch { text-align: center; margin-top: 20px; font-size: 0.85rem; color: var(--text-muted); }
+  .auth-switch a { color: var(--neon-mint); text-decoration: none; cursor: pointer; font-weight: 600; }
+
+  /* FOOTER */
+  footer { background: var(--bg-secondary); border-top: 1px solid rgba(117, 240, 192, 0.08); padding: 40px 0; margin-top: 40px; }
+  .footer-inner { max-width: 1400px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+  .footer-inner p { font-size: 0.8rem; color: var(--text-muted); }
+  .footer-links { display: flex; gap: 20px; }
+  .footer-links a { font-size: 0.8rem; color: var(--text-muted); text-decoration: none; transition: var(--transition); cursor: pointer; }
+  .footer-links a:hover { color: var(--neon-mint); }
+
+  /* RESPONSIVE */
+  @media (max-width: 1024px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+    .hero-visual { order: -1; max-width: 350px; margin: 0 auto; }
+    .assistant-layout { grid-template-columns: 1fr; height: 560px; }
+    .quick-prompts { display: none; }
+    .charts-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 12px 16px; }
+    .nav-links { display: none; }
+    .nav-cta .btn-secondary { display: none; }
+    .hamburger { display: flex; }
+    .container { padding: 0 16px; }
+    .hero { padding: 20px 0 40px; }
+    .hero-actions { flex-direction: column; }
+    .hero-stats { gap: 24px; }
+    .pantry-table { font-size: 0.8rem; }
+    .pantry-table th, .pantry-table td { padding: 10px 12px; }
+    .pantry-table th:nth-child(5), .pantry-table td:nth-child(5) { display: none; }
+    .modal { padding: 24px; }
+    .chat-messages { padding: 14px; }
+    .message { max-width: 92%; }
+    .page-section { padding: 40px 0; }
+  }
+
+  @media (max-width: 480px) {
+    .hero h1 { font-size: 2rem; }
+    .hero-stats { flex-direction: column; gap: 16px; }
+    .pantry-filters { flex-direction: column; width: 100%; }
+    .search-input { min-width: 100%; }
+    .form-grid { grid-template-columns: 1fr; }
+  }
+
+  .hidden { display: none !important; }
+
+  .loading-spinner {
+    display: inline-block;
+    width: 16px; height: 16px;
+    border: 2px solid rgba(117, 240, 192, 0.2);
+    border-top-color: var(--neon-mint);
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+
+<div class="bg-animation">
+  <div class="bg-orb"></div>
+  <div class="bg-orb"></div>
+  <div class="bg-orb"></div>
+</div>
+<div class="bg-grid"></div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#home" class="nav-logo">
+      <div class="nav-logo-icon">🌿</div>
+      <div>Zero<span>Bite</span></div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
+      <li><a href="#pantry" class="nav-link" data-section="pantry">Pantry</a></li>
+      <li><a href="#assistant" class="nav-link" data-section="assistant">AI Assistant</a></li>
+      <li><a href="#recipes" class="nav-link" data-section="recipes">Recipes</a></li>
+      <li><a href="#impact" class="nav-link" data-section="impact">Impact</a></li>
+    </ul>
+    <div class="nav-cta" id="navCta">
+      <button class="btn btn-secondary" onclick="scrollToSection('auth')" id="loginNavBtn">Sign In</button>
+      <button class="btn btn-primary" onclick="scrollToSection('pantry')">Get Started</button>
+    </div>
+    <button class="hamburger" id="hamburgerBtn" onclick="toggleMobileMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ============ HOME ============ -->
+  <section class="page-section" id="home">
+    <div class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-badge"><span class="dot"></span> AI-Powered Sustainability</div>
+            <h1>Turn Food Waste Into <span class="gradient-text">Food Worth.</span></h1>
+            <p>ZeroBite AI intelligently tracks your pantry, predicts expiry, suggests recipes, and helps you reduce food waste — saving money and the planet.</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" onclick="scrollToSection('pantry')">Start Tracking →</button>
+              <button class="btn btn-secondary" onclick="scrollToSection('assistant')">Try AI Assistant</button>
+            </div>
+            <div class="hero-stats">
+              <div class="hero-stat"><h3 id="heroStat1">0</h3><p>Items Tracked</p></div>
+              <div class="hero-stat"><h3 id="heroStat2">0</h3><p>Recipes Suggested</p></div>
+              <div class="hero-stat"><h3 id="heroStat3">0%</h3><p>Waste Reduction</p></div>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="hero-orb-container">
+              <div class="hero-orb-main"></div>
+              <div class="hero-orb-center">🌱</div>
+              <div class="orbit-dot"></div>
+              <div class="orbit-dot"></div>
+              <div class="orbit-dot"></div>
+              <div class="orbit-dot"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container" style="margin-top: 40px;">
+      <div class="section-header">
+        <h2>Everything You Need to <span class="glow-text">Waste Less</span></h2>
+        <p>Powerful modules working together to help you save food, money, and the environment.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">📦</div>
+          <h3>Smart Pantry</h3>
+          <p>Track every ingredient with expiry dates, storage locations, and smart prioritisation.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🤖</div>
+          <h3>AI Food Assistant</h3>
+          <p>Chat with our AI to get recipes, preservation tips, and waste reduction advice.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🍳</div>
+          <h3>Recipe Finder</h3>
+          <p>Discover recipes that use ingredients you already have — prioritising items closest to expiry.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📅</div>
+          <h3>Meal Planner</h3>
+          <p>Plan breakfast, lunch, and dinner for the week while minimising waste.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🌍</div>
+          <h3>Environmental Impact</h3>
+          <p>See how much food you've rescued, CO₂ you've saved, and eco-points you've earned.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="container" style="margin-top: 60px;">
+      <div class="section-header">
+        <h2>How It <span class="glow-text">Works</span></h2>
+        <p>Four simple steps to start reducing food waste today.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <h3>Add Your Food</h3>
+          <p>Log ingredients with quantities, purchase dates, and expiry dates.</p>
+        </div>
+        <div class="step-card">
+          <h3>Get Smart Alerts</h3>
+          <p>Receive notifications when items are about to expire.</p>
+        </div>
+        <div class="step-card">
+          <h3>Cook with AI</h3>
+          <p>Get personalised recipe suggestions using what you have.</p>
+        </div>
+        <div class="step-card">
+          <h3>Track Impact</h3>
+          <p>See your food rescue stats and environmental contribution.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PANTRY ============ -->
+  <section class="page-section" id="pantry">
+    <div class="container">
+      <div class="pantry-header">
+        <div class="section-header left" style="margin-bottom: 0;">
+          <h2>Smart <span class="glow-text">Pantry</span></h2>
+          <p>Manage your ingredients and reduce waste.</p>
+        </div>
+        <button class="btn btn-primary" onclick="openAddItemModal()">+ Add Item</button>
+      </div>
+
+      <div class="pantry-filters">
+        <div class="input-group">
+          <input type="text" class="search-input" id="pantrySearch" placeholder="🔍 Search ingredients..." oninput="renderPantry()">
+        </div>
+        <div class="input-group">
+          <select id="pantryFilterCategory" onchange="renderPantry()">
+            <option value="all">All Categories</option>
+            <option value="Vegetables">Vegetables</option>
+            <option value="Fruits">Fruits</option>
+            <option value="Dairy">Dairy</option>
+            <option value="Meat">Meat</option>
+            <option value="Grains">Grains</option>
+            <option value="Spices">Spices</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <select id="pantryFilterStatus" onchange="renderPantry()">
+            <option value="all">All Status</option>
+            <option value="expired">Expired</option>
+            <option value="today">Expiring Today</option>
+            <option value="2days">Within 2 Days</option>
+            <option value="5days">Within 5 Days</option>
+            <option value="fresh">Fresh</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="pantry-table-wrapper">
+        <table class="pantry-table">
+          <thead>
+            <tr>
+              <th>Ingredient</th>
+              <th>Category</th>
+              <th>Qty</th>
+              <th>Expiry</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="pantryTableBody">
+            <tr><td colspan="6"><div class="empty-state"><div class="empty-icon">📦</div><h3>No items yet</h3><p>Add your first ingredient to start tracking.</p></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ AI ASSISTANT ============ -->
+  <section class="page-section" id="assistant">
+    <div class="container">
+      <div class="section-header left" style="margin-bottom: 24px;">
+        <h2>AI Food <span class="glow-text">Assistant</span></h2>
+        <p>Ask anything about food, recipes, preservation, and waste reduction.</p>
+      </div>
+      <div class="assistant-layout">
+        <div class="chat-container">
+          <div class="chat-header">
+            <div class="chat-avatar">🤖</div>
+            <div class="chat-header-info">
+              <h4>ZeroBite Assistant</h4>
+              <p>Online — Ready to help</p>
+            </div>
+          </div>
+          <div class="chat-messages" id="chatMessages">
+            <div class="message ai">
+              <div class="message-avatar">🤖</div>
+              <div>
+                <div class="message-bubble">Hi! I'm your ZeroBite AI assistant. Ask me about recipes, food preservation, expiry management, or waste reduction tips. Try: "I have tomatoes, potatoes, onions, and spinach."</div>
+                <div class="message-time">Just now</div>
+              </div>
+            </div>
+          </div>
+          <div class="chat-input-area">
+            <input type="text" id="chatInput" placeholder="Ask about recipes, preservation, or waste tips..." onkeydown="if(event.key==='Enter') sendChatMessage()">
+            <button class="chat-send-btn" id="chatSendBtn" onclick="sendChatMessage()">➤</button>
+          </div>
+        </div>
+        <div class="quick-prompts">
+          <h4>💡 Quick Prompts</h4>
+          <button class="quick-prompt" onclick="quickPrompt('I have tomatoes, potatoes, onions, and spinach. What can I make?')">I have tomatoes, potatoes, onions, and spinach</button>
+          <button class="quick-prompt" onclick="quickPrompt('How do I preserve fresh herbs for longer?')">How do I preserve fresh herbs?</button>
+          <button class="quick-prompt" onclick="quickPrompt('What should I do with overripe bananas?')">What to do with overripe bananas?</button>
+          <button class="quick-prompt" onclick="quickPrompt('Give me a meal plan for the week using rice, lentils, and vegetables.')">Weekly meal plan with rice & lentils</button>
+          <button class="quick-prompt" onclick="quickPrompt('How can I reduce food waste at home?')">How to reduce food waste at home?</button>
+          <button class="quick-prompt" onclick="quickPrompt('Tips for storing dairy products properly')">Dairy storage tips</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RECIPES + MEAL PLANNER ============ -->
+  <section class="page-section" id="recipes">
+    <div class="container">
+      <div class="section-header left" style="margin-bottom: 24px;">
+        <h2>Recipe Finder & <span class="glow-text">Meal Planner</span></h2>
+        <p>Discover recipes using ingredients you already have.</p>
+      </div>
+
+      <div class="recipe-filters">
+        <div class="input-group">
+          <input type="text" id="recipeSearchInput" placeholder="🔍 Search recipes or ingredients..." style="min-width: 260px;">
+        </div>
+        <button class="btn btn-primary" onclick="searchRecipes()">Search</button>
+        <button class="btn btn-secondary" onclick="loadRecipesFromPantry()">Use My Pantry Ingredients</button>
+      </div>
+
+      <div class="recipes-grid" id="recipesGrid">
+        <div class="empty-state" style="grid-column: 1/-1;"><div class="empty-icon">🍳</div><h3>Search for recipes</h3><p>Enter ingredients or click "Use My Pantry Ingredients" to get started.</p></div>
+      </div>
+
+      <div style="margin-top: 48px;">
+        <div class="section-header left" style="margin-bottom: 20px;">
+          <h2>Weekly <span class="glow-text">Meal Planner</span></h2>
+          <p>Plan your meals for the week. Click on a slot to add a recipe.</p>
+        </div>
+        <div class="meal-planner-grid" id="mealPlannerGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ IMPACT ============ -->
+  <section class="page-section" id="impact">
+    <div class="container">
+      <div class="section-header">
+        <h2>Environmental <span class="glow-text">Impact</span></h2>
+        <p>See the difference you're making.</p>
+      </div>
+
+      <div class="impact-grid" id="impactStats"></div>
+
+      <div class="charts-grid">
+        <div class="chart-card">
+          <h3>🌱 Weekly Reports</h3>
+          <div class="chart-container"><canvas id="weeklyReportChart"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <h3>📊 Monthly Reports</h3>
+          <div class="chart-container"><canvas id="monthlyReportChart"></canvas></div>
+        </div>
+      </div>
+
+      <div style="margin-top: 32px;">
+        <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 20px;">🏆 Sustainability Achievements</h3>
+        <div class="achievements-grid" id="achievementsGrid"></div>
+      </div>
+
+      <div style="margin-top: 28px; background: var(--bg-card); border: 1px solid rgba(117, 240, 192, 0.08); border-radius: var(--radius-lg); padding: 22px;">
+        <h4 style="font-size: 0.9rem; font-weight: 700; margin-bottom: 12px;">📝 Methodology & Assumptions</h4>
+        <p style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.7;">
+          Environmental metrics are estimates based on industry averages. CO₂ saved assumes ~2.5 kg CO₂e per kg of food waste prevented (FAO average). Money saved assumes ~$3 per kg of food. Water saved assumes ~1,500 liters per kg of food. Eco-points are awarded at 10 points per kg rescued. These are approximations for motivational purposes and vary by region and food type.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ AUTH ============ -->
+  <section class="page-section" id="auth">
+    <div class="container">
+      <div class="auth-card">
+        <h2 id="authTitle">Welcome Back</h2>
+        <p id="authSubtitle">Sign in to your ZeroBite AI account</p>
+        <div class="form-group" id="nameGroup" style="display:none;">
+          <label>Full Name</label>
+          <div class="input-group"><input type="text" id="authName" placeholder="Your name"></div>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <div class="input-group"><input type="email" id="authEmail" placeholder="you@example.com"></div>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <div class="input-group"><input type="password" id="authPassword" placeholder="Enter your password"></div>
+        </div>
+        <button class="btn btn-primary" style="width:100%; margin-top: 8px;" id="authSubmitBtn" onclick="handleAuth()">Sign In</button>
+        <div class="auth-switch">
+          <span id="authSwitchText">Don't have an account?</span>
+          <a onclick="toggleAuthMode()" id="authSwitchLink">Sign Up</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <p>© 2025 ZeroBite AI — Waste Less. Live More.</p>
+    <div class="footer-links">
+      <a onclick="scrollToSection('home')">Home</a>
+      <a onclick="scrollToSection('pantry')">Pantry</a>
+      <a onclick="scrollToSection('assistant')">Assistant</a>
+      <a onclick="scrollToSection('impact')">Impact</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Add/Edit Item Modal -->
+<div class="modal-overlay" id="itemModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="itemModalTitle">Add Ingredient</h3>
+      <button class="modal-close" onclick="closeModal('itemModal')">✕</button>
+    </div>
+    <input type="hidden" id="editItemId">
+    <div class="form-group">
+      <label>Ingredient Name *</label>
+      <div class="input-group"><input type="text" id="itemName" placeholder="e.g. Tomatoes"></div>
+    </div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Quantity *</label>
+        <div class="input-group"><input type="number" id="itemQty" placeholder="1" min="0" step="0.1"></div>
+      </div>
+      <div class="form-group">
+        <label>Unit</label>
+        <div class="input-group">
+          <select id="itemUnit">
+            <option value="pcs">pcs</option>
+            <option value="kg">kg</option>
+            <option value="g">g</option>
+            <option value="L">L</option>
+            <option value="ml">ml</option>
+            <option value="bunch">bunch</option>
+            <option value="pack">pack</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Category</label>
+        <div class="input-group">
+          <select id="itemCategory">
+            <option value="Vegetables">Vegetables</option>
+            <option value="Fruits">Fruits</option>
+            <option value="Dairy">Dairy</option>
+            <option value="Meat">Meat</option>
+            <option value="Grains">Grains</option>
+            <option value="Spices">Spices</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Storage</label>
+        <div class="input-group">
+          <select id="itemStorage">
+            <option value="Fridge">Fridge</option>
+            <option value="Freezer">Freezer</option>
+            <option value="Pantry">Pantry</option>
+            <option value="Counter">Counter</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Purchase Date</label>
+        <div class="input-group"><input type="date" id="itemPurchaseDate"></div>
+      </div>
+      <div class="form-group">
+        <label>Expiry Date *</label>
+        <div class="input-group"><input type="date" id="itemExpiryDate"></div>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="closeModal('itemModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveItem()" id="saveItemBtn">Save Ingredient</button>
+    </div>
+  </div>
+</div>
+
+<!-- Recipe Detail Modal -->
+<div class="modal-overlay" id="recipeModal">
+  <div class="modal" style="max-width: 600px;">
+    <div class="modal-header">
+      <h3 id="recipeModalTitle">Recipe Details</h3>
+      <button class="modal-close" onclick="closeModal('recipeModal')">✕</button>
+    </div>
+    <div id="recipeModalContent"></div>
+  </div>
+</div>
+
+<!-- Confirm Delete Modal -->
+<div class="modal-overlay" id="confirmModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Confirm Delete</h3>
+      <button class="modal-close" onclick="closeModal('confirmModal')">✕</button>
+    </div>
+    <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">Are you sure you want to delete this item? This action cannot be undone.</p>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="closeModal('confirmModal')">Cancel</button>
+      <button class="btn btn-danger" id="confirmDeleteBtn">Delete</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ==================== STATE ====================
+let currentUser = null;
+let pantryItems = [];
+let recipes = [];
+let mealPlanner = {};
+let authMode = 'login';
+let editingItemId = null;
+let itemToDelete = null;
+
+// ==================== API ====================
+const API_BASE = '';
+
+async function api(endpoint, options = {}) {
+  const config = {
+    credentials: 'include',
+    headers: { 'Content-Type': 'application/json', ...options.headers },
+    ...options
+  };
+  if (config.body && typeof config.body === 'object') config.body = JSON.stringify(config.body);
+  try {
+    const res = await fetch(API_BASE + endpoint, config);
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || data.message || 'Request failed');
+    return data;
+  } catch (e) {
+    if (e.message === 'Failed to fetch') throw new Error('Cannot connect to server. Make sure app.py is running.');
+    throw e;
+  }
+}
+
+// ==================== TOAST ====================
+function showToast(message, type = 'info') {
+  const container = document.getElementById('toastContainer');
+  const toast = document.createElement('div');
+  toast.className = `toast ${type}`;
+  const icons = { success: '✅', error: '❌', info: 'ℹ️' };
+  toast.innerHTML = `<span>${icons[type] || 'ℹ️'}</span><span>${escapeHtml(message)}</span>`;
+  container.appendChild(toast);
+  setTimeout(() => {
+    toast.style.opacity = '0';
+    toast.style.transform = 'translateX(100%)';
+    setTimeout(() => toast.remove(), 300);
+  }, 3500);
+}
+
+// ==================== SCROLL NAV ====================
+function scrollToSection(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  closeMobileMenu();
+}
+
+document.querySelectorAll('.nav-link').forEach(link => {
+  link.addEventListener('click', () => closeMobileMenu());
+});
+
+// Active nav on scroll
+const sectionIds = ['home', 'pantry', 'assistant', 'recipes', 'impact'];
+function updateActiveNav() {
+  const scrollY = window.scrollY + 120;
+  let current = 'home';
+  for (const id of sectionIds) {
+    const el = document.getElementById(id);
+    if (el && el.offsetTop <= scrollY) current = id;
+  }
+  document.querySelectorAll('.nav-link').forEach(l => {
+    l.classList.toggle('active', l.dataset.section === current);
+  });
+}
+
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
+  updateActiveNav();
+});
+
+function toggleMobileMenu() {
+  const links = document.getElementById('navLinks');
+  const isOpen = links.style.display === 'flex';
+  if (isOpen) {
+    closeMobileMenu();
+  } else {
+    links.style.display = 'flex';
+    links.style.position = 'absolute';
+    links.style.flexDirection = 'column';
+    links.style.background = 'rgba(7, 19, 27, 0.95)';
+    links.style.padding = '16px';
+    links.style.borderRadius = '12px';
+    links.style.top = '60px';
+    links.style.right = '16px';
+    links.style.width = '200px';
+    links.style.backdropFilter = 'blur(20px)';
+    links.style.border = '1px solid rgba(117,240,192,0.1)';
+  }
+}
+
+function closeMobileMenu() {
+  const links = document.getElementById('navLinks');
+  if (window.innerWidth <= 768) {
+    links.style.display = '';
+    links.style.position = '';
+    links.style.flexDirection = '';
+    links.style.background = '';
+    links.style.padding = '';
+    links.style.borderRadius = '';
+    links.style.top = '';
+    links.style.right = '';
+    links.style.width = '';
+    links.style.backdropFilter = '';
+    links.style.border = '';
+  }
+}
+
+// ==================== AUTH ====================
+function toggleAuthMode() {
+  authMode = authMode === 'login' ? 'register' : 'login';
+  updateAuthUI();
+}
+
+function updateAuthUI() {
+  const title = document.getElementById('authTitle');
+  const subtitle = document.getElementById('authSubtitle');
+  const nameGroup = document.getElementById('nameGroup');
+  const btn = document.getElementById('authSubmitBtn');
+  const switchText = document.getElementById('authSwitchText');
+  const switchLink = document.getElementById('authSwitchLink');
+  if (authMode === 'login') {
+    title.textContent = 'Welcome Back';
+    subtitle.textContent = 'Sign in to your ZeroBite AI account';
+    nameGroup.style.display = 'none';
+    btn.textContent = 'Sign In';
+    switchText.textContent = "Don't have an account?";
+    switchLink.textContent = 'Sign Up';
+  } else {
+    title.textContent = 'Create Account';
+    subtitle.textContent = 'Join ZeroBite AI and start reducing waste';
+    nameGroup.style.display = 'block';
+    btn.textContent = 'Sign Up';
+    switchText.textContent = 'Already have an account?';
+    switchLink.textContent = 'Sign In';
+  }
+}
+
+async function handleAuth() {
+  const email = document.getElementById('authEmail').value.trim();
+  const password = document.getElementById('authPassword').value;
+  const name = document.getElementById('authName').value.trim();
+  if (!email || !password) { showToast('Email and password are required', 'error'); return; }
+  if (authMode === 'register' && !name) { showToast('Name is required', 'error'); return; }
+  const btn = document.getElementById('authSubmitBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="loading-spinner"></span>';
+  try {
+    const endpoint = authMode === 'login' ? '/api/login' : '/api/register';
+    const body = authMode === 'login' ? { email, password } : { email, password, name };
+    const data = await api(endpoint, { method: 'POST', body });
+    currentUser = data.user;
+    updateAuthNav();
+    showToast(authMode === 'login' ? 'Welcome back!' : 'Account created successfully!', 'success');
+    await loadPantry();
+    await loadImpact();
+    await renderMealPlanner();
+    document.getElementById('authEmail').value = '';
+    document.getElementById('authPassword').value = '';
+    document.getElementById('authName').value = '';
+    scrollToSection('pantry');
+  } catch (e) {
+    showToast(e.message, 'error');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = authMode === 'login' ? 'Sign In' : 'Sign Up';
+  }
+}
+
+function updateAuthNav() {
+  const cta = document.getElementById('navCta');
+  if (currentUser) {
+    cta.innerHTML = `
+      <span style="font-size:0.8rem;color:var(--text-muted);margin-right:8px;">${escapeHtml(currentUser.name)}</span>
+      <button class="btn btn-secondary btn-sm" onclick="handleLogout()">Logout</button>
+    `;
+  } else {
+    cta.innerHTML = `
+      <button class="btn btn-secondary" onclick="scrollToSection('auth')" id="loginNavBtn">Sign In</button>
+      <button class="btn btn-primary" onclick="scrollToSection('pantry')">Get Started</button>
+    `;
+  }
+}
+
+async function handleLogout() {
+  try { await api('/api/logout', { method: 'POST' }); } catch (e) {}
+  currentUser = null;
+  pantryItems = [];
+  updateAuthNav();
+  renderPantry();
+  renderImpactEmpty();
+  showToast('Logged out', 'info');
+  scrollToSection('home');
+}
+
+async function checkSession() {
+  try {
+    const data = await api('/api/me');
+    if (data.user) {
+      currentUser = data.user;
+      updateAuthNav();
+      await loadPantry();
+      await loadImpact();
+      await renderMealPlanner();
+    } else {
+      renderImpactEmpty();
+    }
+  } catch (e) {
+    renderImpactEmpty();
+  }
+}
+
+// ==================== PANTRY ====================
+async function loadPantry() {
+  if (!currentUser) { pantryItems = []; renderPantry(); return; }
+  try {
+    const data = await api('/api/pantry');
+    pantryItems = data.items || [];
+    renderPantry();
+  } catch (e) {
+    if (!e.message.includes('Authentication')) showToast('Failed to load pantry: ' + e.message, 'error');
+    pantryItems = [];
+    renderPantry();
+  }
+}
+
+function getExpiryStatus(expiryDate) {
+  if (!expiryDate) return { label: 'No Date', class: 'badge-fresh', days: 999 };
+  const today = new Date(); today.setHours(0,0,0,0);
+  const exp = new Date(expiryDate); exp.setHours(0,0,0,0);
+  const days = Math.round((exp - today) / (1000 * 60 * 60 * 24));
+  if (days < 0) return { label: 'Expired', class: 'badge-expired', days };
+  if (days === 0) return { label: 'Today', class: 'badge-today', days };
+  if (days <= 5) return { label: days + 'd', class: 'badge-expiring', days };
+  return { label: 'Fresh', class: 'badge-fresh', days };
+}
+
+function renderPantry() {
+  const search = (document.getElementById('pantrySearch')?.value || '').toLowerCase();
+  const catFilter = document.getElementById('pantryFilterCategory')?.value || 'all';
+  const statusFilter = document.getElementById('pantryFilterStatus')?.value || 'all';
+  const tbody = document.getElementById('pantryTableBody');
+
+  if (!currentUser) {
+    tbody.innerHTML = `<tr><td colspan="6"><div class="empty-state"><div class="empty-icon">🔐</div><h3>Sign in to manage your pantry</h3><p>Create a free account to start tracking your ingredients.</p><button class="btn btn-primary" style="margin-top:12px;" onclick="scrollToSection('auth')">Sign In / Sign Up</button></div></td></tr>`;
+    return;
+  }
+
+  let filtered = pantryItems.filter(item => {
+    if (search && !item.name.toLowerCase().includes(search)) return false;
+    if (catFilter !== 'all' && item.category !== catFilter) return false;
+    if (statusFilter !== 'all') {
+      const status = getExpiryStatus(item.expiry_date);
+      if (statusFilter === 'expired' && status.days >= 0) return false;
+      if (statusFilter === 'today' && status.days !== 0) return false;
+      if (statusFilter === '2days' && (status.days < 0 || status.days > 2 || status.days === 0)) return false;
+      if (statusFilter === '5days' && (status.days < 0 || status.days > 5 || status.days <= 2)) return false;
+      if (statusFilter === 'fresh' && status.days <= 5) return false;
+    }
+    return true;
+  });
+
+  filtered.sort((a, b) => {
+    const da = a.expiry_date ? new Date(a.expiry_date).getTime() : Infinity;
+    const db = b.expiry_date ? new Date(b.expiry_date).getTime() : Infinity;
+    return da - db;
+  });
+
+  if (!filtered.length) {
+    tbody.innerHTML = `<tr><td colspan="6"><div class="empty-state"><div class="empty-icon">📦</div><h3>No items found</h3><p>${pantryItems.length ? 'Try adjusting your filters.' : 'Add your first ingredient to start tracking.'}</p></div></td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = filtered.map(item => {
+    const status = getExpiryStatus(item.expiry_date);
+    return `
+      <tr>
+        <td style="font-weight:600;">${escapeHtml(item.name)}</td>
+        <td><span class="ingredient-tag">${escapeHtml(item.category || 'Other')}</span></td>
+        <td>${item.quantity} ${escapeHtml(item.unit || 'pcs')}</td>
+        <td style="font-size:0.8rem;">${item.expiry_date || '—'}</td>
+        <td><span class="badge ${status.class}">${status.label}</span></td>
+        <td>
+          <div class="table-actions">
+            <button class="icon-btn" onclick="openEditItemModal(${item.id})" title="Edit">✏️</button>
+            <button class="icon-btn danger" onclick="confirmDeleteItem(${item.id})" title="Delete">🗑️</button>
+          </div>
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+
+function openAddItemModal() {
+  if (!currentUser) { showToast('Please sign in first', 'error'); scrollToSection('auth'); return; }
+  editingItemId = null;
+  document.getElementById('itemModalTitle').textContent = 'Add Ingredient';
+  document.getElementById('saveItemBtn').textContent = 'Save Ingredient';
+  document.getElementById('itemName').value = '';
+  document.getElementById('itemQty').value = '';
+  document.getElementById('itemUnit').value = 'pcs';
+  document.getElementById('itemCategory').value = 'Vegetables';
+  document.getElementById('itemStorage').value = 'Fridge';
+  document.getElementById('itemPurchaseDate').value = new Date().toISOString().split('T')[0];
+  document.getElementById('itemExpiryDate').value = '';
+  openModal('itemModal');
+}
+
+function openEditItemModal(id) {
+  const item = pantryItems.find(i => i.id === id);
+  if (!item) return;
+  editingItemId = id;
+  document.getElementById('itemModalTitle').textContent = 'Edit Ingredient';
+  document.getElementById('saveItemBtn').textContent = 'Update Ingredient';
+  document.getElementById('itemName').value = item.name;
+  document.getElementById('itemQty').value = item.quantity;
+  document.getElementById('itemUnit').value = item.unit || 'pcs';
+  document.getElementById('itemCategory').value = item.category || 'Vegetables';
+  document.getElementById('itemStorage').value = item.storage_location || 'Fridge';
+  document.getElementById('itemPurchaseDate').value = item.purchase_date || '';
+  document.getElementById('itemExpiryDate').value = item.expiry_date || '';
+  openModal('itemModal');
+}
+
+async function saveItem() {
+  const name = document.getElementById('itemName').value.trim();
+  const quantity = parseFloat(document.getElementById('itemQty').value);
+  const expiry = document.getElementById('itemExpiryDate').value;
+  if (!name) { showToast('Ingredient name is required', 'error'); return; }
+  if (!quantity || quantity <= 0) { showToast('Valid quantity is required', 'error'); return; }
+  if (!expiry) { showToast('Expiry date is required', 'error'); return; }
+  const body = {
+    name, quantity,
+    unit: document.getElementById('itemUnit').value,
+    category: document.getElementById('itemCategory').value,
+    storage_location: document.getElementById('itemStorage').value,
+    purchase_date: document.getElementById('itemPurchaseDate').value || null,
+    expiry_date: expiry
+  };
+  const btn = document.getElementById('saveItemBtn');
+  btn.disabled = true; btn.innerHTML = '<span class="loading-spinner"></span>';
+  try {
+    if (editingItemId) {
+      await api('/api/pantry/' + editingItemId, { method: 'PUT', body });
+      showToast('Ingredient updated', 'success');
+    } else {
+      await api('/api/pantry', { method: 'POST', body });
+      showToast('Ingredient added', 'success');
+    }
+    closeModal('itemModal');
+    await loadPantry();
+    await loadImpact();
+  } catch (e) {
+    showToast(e.message, 'error');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = editingItemId ? 'Update Ingredient' : 'Save Ingredient';
+  }
+}
+
+function confirmDeleteItem(id) {
+  itemToDelete = id;
+  document.getElementById('confirmDeleteBtn').onclick = async () => {
+    try {
+      await api('/api/pantry/' + id, { method: 'DELETE' });
+      showToast('Item deleted', 'success');
+      closeModal('confirmModal');
+      await loadPantry();
+      await loadImpact();
+    } catch (e) { showToast(e.message, 'error'); }
+  };
+  openModal('confirmModal');
+}
+
+// ==================== AI ASSISTANT ====================
+async function sendChatMessage() {
+  const input = document.getElementById('chatInput');
+  const message = input.value.trim();
+  if (!message) return;
+  if (!currentUser) { showToast('Please sign in to use the assistant', 'error'); scrollToSection('auth'); return; }
+  addChatMessage('user', message);
+  input.value = '';
+  const sendBtn = document.getElementById('chatSendBtn');
+  sendBtn.disabled = true;
+  const typingEl = document.createElement('div');
+  typingEl.className = 'message ai';
+  typingEl.id = 'typingIndicator';
+  typingEl.innerHTML = `<div class="message-avatar">🤖</div><div class="typing-indicator"><span></span><span></span><span></span></div>`;
+  document.getElementById('chatMessages').appendChild(typingEl);
+  scrollChat();
+  try {
+    const data = await api('/api/assistant/chat', { method: 'POST', body: { message } });
+    typingEl.remove();
+    addChatMessage('ai', data.response || 'I could not generate a response. Please try again.');
+  } catch (e) {
+    typingEl.remove();
+    addChatMessage('ai', 'I encountered an error: ' + e.message);
+  } finally {
+    sendBtn.disabled = false;
+    scrollChat();
+  }
+}
+
+function quickPrompt(text) {
+  document.getElementById('chatInput').value = text;
+  sendChatMessage();
+}
+
+function addChatMessage(role, text) {
+  const messages = document.getElementById('chatMessages');
+  const div = document.createElement('div');
+  div.className = `message ${role}`;
+  const avatar = role === 'ai' ? '🤖' : '👤';
+  const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  div.innerHTML = `
+    <div class="message-avatar">${avatar}</div>
+    <div>
+      <div class="message-bubble">${formatMessage(text)}</div>
+      <div class="message-time">${time}</div>
+    </div>
+  `;
+  messages.appendChild(div);
+  scrollChat();
+}
+
+function formatMessage(text) {
+  return escapeHtml(text).replace(/\n/g, '<br>').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+}
+
+function scrollChat() {
+  const el = document.getElementById('chatMessages');
+  el.scrollTop = el.scrollHeight;
+}
+
+// ==================== RECIPES ====================
+async function searchRecipes() {
+  if (!currentUser) { showToast('Please sign in to search recipes', 'error'); scrollToSection('auth'); return; }
+  const query = document.getElementById('recipeSearchInput').value.trim();
+  if (!query) { showToast('Enter ingredients or a recipe name', 'info'); return; }
+  const grid = document.getElementById('recipesGrid');
+  grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;"><div class="loading-spinner" style="width:32px;height:32px;margin-bottom:16px;"></div><p>Searching recipes...</p></div>';
+  try {
+    const data = await api('/api/recipes/search?q=' + encodeURIComponent(query));
+    recipes = data.recipes || [];
+    renderRecipes(recipes);
+  } catch (e) {
+    showToast('Failed to search recipes: ' + e.message, 'error');
+    grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;"><div class="empty-icon">⚠️</div><h3>Search failed</h3><p>' + escapeHtml(e.message) + '</p></div>';
+  }
+}
+
+async function loadRecipesFromPantry() {
+  if (!currentUser) { showToast('Please sign in first', 'error'); scrollToSection('auth'); return; }
+  try {
+    const data = await api('/api/pantry');
+    const items = data.items || [];
+    if (!items.length) {
+      showToast('Your pantry is empty. Add items first.', 'info');
+      document.getElementById('recipesGrid').innerHTML = '<div class="empty-state" style="grid-column:1/-1;"><div class="empty-icon">📦</div><h3>Pantry is empty</h3><p>Add ingredients to get recipe suggestions.</p></div>';
+      return;
+    }
+    const ingredients = items.map(i => i.name).join(', ');
+    document.getElementById('recipeSearchInput').value = ingredients;
+    await searchRecipes();
+  } catch (e) {
+    showToast(e.message, 'error');
+  }
+}
+
+function renderRecipes(list) {
+  const grid = document.getElementById('recipesGrid');
+  if (!list.length) {
+    grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;"><div class="empty-icon">🔍</div><h3>No recipes found</h3><p>Try different ingredients or search terms.</p></div>';
+    return;
+  }
+  grid.innerHTML = list.map((r, i) => `
+    <div class="recipe-card">
+      <img class="recipe-image" src="${escapeHtml(r.image || '')}" alt="${escapeHtml(r.name)}" onerror="this.style.display='none'">
+      <div class="recipe-body">
+        <h3>${escapeHtml(r.name)}</h3>
+        <div class="recipe-meta">
+          <span>⏱ ${escapeHtml(r.cook_time || '30 min')}</span>
+          <span>📊 ${escapeHtml(r.difficulty || 'Medium')}</span>
+        </div>
+        <div class="recipe-ingredients">
+          ${(r.ingredients || []).slice(0, 5).map(ing => {
+            const nm = typeof ing === 'string' ? ing : (ing.name || '');
+            return `<span class="ingredient-tag">${escapeHtml(nm)}</span>`;
+          }).join('')}
+          ${(r.ingredients || []).length > 5 ? `<span class="ingredient-tag">+${r.ingredients.length - 5}</span>` : ''}
+        </div>
+        <div class="recipe-actions">
+          <button class="btn btn-sm btn-secondary" onclick="showRecipeDetailByIndex(${i})">View Recipe</button>
+          <button class="fav-btn" data-idx="${i}" onclick="toggleFavouriteByIndex(${i}, this)">🤍</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function showRecipeDetailByIndex(idx) {
+  const r = recipes[idx];
+  if (!r) return;
+  showRecipeDetail(r);
+}
+
+async function toggleFavouriteByIndex(idx, btn) {
+  const r = recipes[idx];
+  if (!r || !r.id) { showToast('This recipe cannot be saved to favourites', 'info'); return; }
+  try {
+    const data = await api('/api/recipes/favourites', { method: 'POST', body: { recipe_id: r.id } });
+    btn.classList.toggle('active', data.is_favorite);
+    btn.textContent = data.is_favorite ? '❤️' : '🤍';
+    showToast(data.is_favorite ? 'Added to favourites' : 'Removed from favourites', 'success');
+  } catch (e) { showToast(e.message, 'error'); }
+}
+
+function showRecipeDetail(recipe) {
+  document.getElementById('recipeModalTitle').textContent = recipe.name || 'Recipe Details';
+  const ingredients = (recipe.ingredients || []).map(i => {
+    const name = typeof i === 'string' ? i : (i.name || '');
+    const measure = typeof i === 'string' ? '' : (i.measure || '');
+    return `<li>${escapeHtml(name)} ${escapeHtml(measure)}</li>`;
+  }).join('');
+  document.getElementById('recipeModalContent').innerHTML = `
+    ${recipe.image ? `<img src="${escapeHtml(recipe.image)}" style="width:100%;height:200px;object-fit:cover;border-radius:12px;margin-bottom:16px;" onerror="this.style.display='none'">` : ''}
+    <div style="display:flex;gap:16px;margin-bottom:16px;flex-wrap:wrap;">
+      <span style="font-size:0.8rem;color:var(--text-muted);">⏱ ${escapeHtml(recipe.cook_time || 'N/A')}</span>
+      <span style="font-size:0.8rem;color:var(--text-muted);">📊 ${escapeHtml(recipe.difficulty || 'N/A')}</span>
+      <span style="font-size:0.8rem;color:var(--text-muted);">🍽 ${escapeHtml(recipe.servings || 'N/A')}</span>
+    </div>
+    <h4 style="font-size:0.9rem;font-weight:700;margin-bottom:8px;">Ingredients</h4>
+    <ul style="font-size:0.85rem;color:var(--text-muted);padding-left:20px;margin-bottom:16px;">${ingredients || '<li>No ingredients listed</li>'}</ul>
+    <h4 style="font-size:0.9rem;font-weight:700;margin-bottom:8px;">Instructions</h4>
+    <p style="font-size:0.85rem;color:var(--text-muted);line-height:1.7;">${escapeHtml(recipe.instructions || 'No instructions available.')}</p>
+  `;
+  openModal('recipeModal');
+}
+
+// ==================== MEAL PLANNER ====================
+const MEAL_DAYS = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const MEAL_TYPES = ['Breakfast','Lunch','Dinner'];
+
+async function renderMealPlanner() {
+  if (!currentUser) {
+    document.getElementById('mealPlannerGrid').innerHTML = '<div class="empty-state" style="grid-column:1/-1;"><div class="empty-icon">🔐</div><h3>Sign in to plan meals</h3><p>Create an account to save your weekly meal plan.</p></div>';
+    return;
+  }
+  try {
+    const data = await api('/api/meal-planner');
+    mealPlanner = data.plan || {};
+  } catch (e) { mealPlanner = {}; }
+  const grid = document.getElementById('mealPlannerGrid');
+  grid.innerHTML = MEAL_DAYS.map(day => `
+    <div class="meal-slot">
+      <h4>${day}</h4>
+      ${MEAL_TYPES.map(type => {
+        const key = `${day}_${type}`;
+        const meal = mealPlanner[key];
+        return `
+          <div style="margin-bottom:8px;cursor:pointer;padding:8px;border-radius:8px;background:rgba(117,240,192,0.03);transition:all 0.2s;"
+               onclick="addMealPlan('${day}','${type}')"
+               onmouseover="this.style.background='rgba(117,240,192,0.08)'"
+               onmouseout="this.style.background='rgba(117,240,192,0.03)'">
+            <div style="font-size:0.65rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;">${type}</div>
+            <div class="meal-recipe ${meal ? '' : 'empty'}">${meal ? escapeHtml(meal) : '+ Add'}</div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `).join('');
+}
+
+async function addMealPlan(day, type) {
+  if (!currentUser) { showToast('Please sign in first', 'error'); scrollToSection('auth'); return; }
+  const recipeName = prompt(`Enter recipe for ${day} ${type}:`);
+  if (!recipeName || !recipeName.trim()) return;
+  try {
+    await api('/api/meal-planner', { method: 'POST', body: { day, meal_type: type, recipe_name: recipeName.trim() } });
+    showToast('Meal added to plan', 'success');
+    renderMealPlanner();
+  } catch (e) { showToast(e.message, 'error'); }
+}
+
+// ==================== IMPACT ====================
+function renderImpactEmpty() {
+  document.getElementById('impactStats').innerHTML = '<div class="empty-state" style="grid-column:1/-1;"><div class="empty-icon">📊</div><h3>Sign in to view impact</h3><p>Your environmental impact data will appear here.</p><button class="btn btn-primary" style="margin-top:12px;" onclick="scrollToSection(\'auth\')">Sign In</button></div>';
+  document.getElementById('achievementsGrid').innerHTML = '';
+}
+
+async function loadImpact() {
+  if (!currentUser) { renderImpactEmpty(); return; }
+  try {
+    const data = await api('/api/waste-report');
+    const stats = [
+      { value: (data.total_rescued || 0).toFixed(1) + ' kg', label: 'Total Food Rescued', note: 'Estimated from pantry items saved' },
+      { value: '$' + (data.money_saved || 0).toFixed(2), label: 'Estimated Money Saved', note: 'Based on avg. $3/kg food cost' },
+      { value: (data.co2_saved || 0).toFixed(1) + ' kg', label: 'CO₂ Emissions Prevented', note: '~2.5 kg CO₂e per kg food rescued' },
+      { value: (data.water_saved || 0).toFixed(0) + ' L', label: 'Water Saved', note: '~1,500 L per kg food rescued' }
+    ];
+    document.getElementById('impactStats').innerHTML = stats.map(s => `
+      <div class="impact-card">
+        <div class="impact-value">${s.value}</div>
+        <div class="impact-label">${s.label}</div>
+        <div class="impact-note">${s.note}</div>
+      </div>
+    `).join('');
+
+    const achievements = [
+      { icon: '🌱', name: 'First Rescue', desc: 'Rescue your first food item', unlocked: (data.total_rescued || 0) > 0 },
+      { icon: '♻️', name: 'Waste Warrior', desc: 'Rescue 5 kg of food', unlocked: (data.total_rescued || 0) >= 5 },
+      { icon: '🏆', name: 'Eco Champion', desc: 'Rescue 20 kg of food', unlocked: (data.total_rescued || 0) >= 20 },
+      { icon: '💚', name: 'Sustainability Hero', desc: 'Reach 80+ score', unlocked: (data.sustainability_score || 0) >= 80 },
+      { icon: '🔥', name: 'On Fire', desc: 'Add 10+ pantry items', unlocked: (data.total_items || 0) >= 10 },
+      { icon: '🌟', name: 'Perfect Week', desc: 'Zero waste for a week', unlocked: false }
+    ];
+    document.getElementById('achievementsGrid').innerHTML = achievements.map(a => `
+      <div class="achievement-card ${a.unlocked ? 'unlocked' : 'locked'}">
+        <div class="achievement-icon">${a.icon}</div>
+        <div class="achievement-info">
+          <h4>${a.name}</h4>
+          <p>${a.desc}</p>
+        </div>
+      </div>
+    `).join('');
+
+    renderImpactCharts(data);
+  } catch (e) {
+    renderImpactEmpty();
+  }
+}
+
+let chartInstances = {};
+
+function renderImpactCharts(data) {
+  const opts = {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { labels: { color: '#8EAAA7', font: { size: 11 } } } },
+    scales: {
+      x: { ticks: { color: '#8EAAA7', font: { size: 10 } }, grid: { color: 'rgba(117,240,192,0.05)' } },
+      y: { ticks: { color: '#8EAAA7', font: { size: 10 } }, grid: { color: 'rgba(117,240,192,0.05)' } }
+    }
+  };
+  if (typeof Chart === 'undefined') return;
+
+  destroyChart('weeklyReportChart');
+  const wCtx = document.getElementById('weeklyReportChart');
+  if (wCtx) {
+    chartInstances.weeklyReportChart = new Chart(wCtx, {
+      type: 'bar',
+      data: {
+        labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+        datasets: [{
+          label: 'Food Rescued (kg)',
+          data: data.weekly_rescued || [0,0,0,0,0,0,0],
+          backgroundColor: 'rgba(117,240,192,0.5)',
+          borderColor: '#75F0C0',
+          borderWidth: 1, borderRadius: 6
+        }]
+      },
+      options: opts
+    });
+  }
+
+  destroyChart('monthlyReportChart');
+  const mCtx = document.getElementById('monthlyReportChart');
+  if (mCtx) {
+    chartInstances.monthlyReportChart = new Chart(mCtx, {
+      type: 'line',
+      data: {
+        labels: ['W1','W2','W3','W4'],
+        datasets: [{
+          label: 'Waste Prevented (kg)',
+          data: data.monthly_waste_prevented || [0,0,0,0],
+          borderColor: '#61D9EE',
+          backgroundColor: 'rgba(97,217,238,0.1)',
+          fill: true, tension: 0.4
+        }]
+      },
+      options: opts
+    });
+  }
+}
+
+function destroyChart(id) {
+  if (chartInstances[id]) { chartInstances[id].destroy(); delete chartInstances[id]; }
+}
+
+// ==================== MODAL HELPERS ====================
+function openModal(id) { document.getElementById(id).classList.add('active'); }
+function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', e => { if (e.target === overlay) overlay.classList.remove('active'); });
+});
+
+// ==================== UTILS ====================
+function escapeHtml(str) {
+  if (str === null || str === undefined) return '';
+  return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+}
+
+function animateCounter(el, target, suffix = '') {
+  let current = 0;
+  const step = Math.max(1, target / 40);
+  const timer = setInterval(() => {
+    current += step;
+    if (current >= target) { current = target; clearInterval(timer); }
+    el.textContent = Math.round(current) + suffix;
+  }, 30);
+}
+
+// ==================== INIT ====================
+function init() {
+  const script = document.createElement('script');
+  script.src = 'https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js';
+  script.onload = () => {
+    checkSession();
+    setTimeout(() => {
+      const s1 = document.getElementById('heroStat1');
+      const s2 = document.getElementById('heroStat2');
+      const s3 = document.getElementById('heroStat3');
+      if (s1) animateCounter(s1, 1250, '+');
+      if (s2) animateCounter(s2, 340, '+');
+      if (s3) animateCounter(s3, 87, '%');
+    }, 500);
+  };
+  document.head.appendChild(script);
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 768) closeMobileMenu();
+  });
+
+  updateActiveNav();
+  renderImpactEmpty();
+}
+
+init();
+</script>
+</body>
+</html>
